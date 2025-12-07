@@ -1,0 +1,97 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.container {
+    text-align: center;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+h1 {
+    margin-top: 0;
+}
+
+/* Timer Styling */
+#timer {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 15px;
+    text-align: right; 
+}
+
+#status {
+    margin-bottom: 10px;
+    font-weight: bold;
+    height: 20px;
+}
+
+/* The Game Grid */
+#grid {
+    display: grid;
+    grid-template-columns: repeat(8, 40px);
+    grid-template-rows: repeat(8, 40px);
+    gap: 2px;
+    background-color: #999;
+    border: 5px solid #999;
+    margin: 0 auto 15px auto;
+}
+
+/* Individual Tiles */
+.cell {
+    width: 40px;
+    height: 40px;
+    background-color: #ccc; /* Unrevealed color */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    cursor: pointer;
+    user-select: none;
+}
+
+.cell:hover {
+    background-color: #dcdcdc;
+}
+
+/* Revealed Tile Styles */
+.cell.revealed {
+    background-color: #eee;
+    cursor: default;
+}
+
+/* FIX: Mine styling only applies when the cell is also 'revealed' */
+.cell.revealed.mine {
+    background-color: #e74c3c; /* Red for explosion */
+    color: white;
+}
+
+.cell.flag {
+    background-color: #f1c40f; /* Yellow for flag */
+}
+
+/* Number Colors */
+.cell[data-num="1"] { color: blue; }
+.cell[data-num="2"] { color: green; }
+.cell[data-num="3"] { color: red; }
+.cell[data-num="4"] { color: purple; }
+
+/* Signature Styling for Bottom-Right Corner */
+#signature {
+    position: fixed; 
+    bottom: 10px;    
+    right: 10px;     
+    color: #555;     
+    font-size: 12px; 
+    font-family: sans-serif;
+    opacity: 0.7;    
+}
